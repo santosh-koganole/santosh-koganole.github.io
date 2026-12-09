@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santosh Koganole · React &amp; Node.js Engineer</title>
+<meta name="claude:search" content="A dark single-page developer portfolio for a senior React, React Native and Node.js engineer. Visitors read a summary, impact figures, skills grouped with technology logos, a work history timeline, certifications and contact links. The hero shows a cut-out portrait surrounded by orbiting technology logos on a deep night-blue background, like a personal resume website.">
+<meta name="description" content="Santosh Koganole, Senior Software Engineer with 10 years building React, React Native and Node.js applications. Bengaluru, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, technical, calm. A senior engineer's card, not a sales pitch.
+   IDEA: the component tree of a running app: React at the core, the stack orbiting it.
+   PICTURE: an orbit diagram with real tech logos circling a glowing React atom.
+   COLOUR and TYPE: night ink #0a0f1a, React cyan #61dafb leads, Node green #8cc84b supports; Sora + Inter.
+   LAYOUT: hero with orbit, impact strip, skill groups with logos, timeline, contact band. */
+:root{color-scheme:dark;--bg:#0a0f1a;--bg2:#0f1626;--card:#131c2e;--line:#22304a;--ink:#e6edf3;--mute:#9aa8bd;--cy:#61dafb;--gr:#8cc84b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--cy)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lede{color:var(--mute);max-width:62ch;font-size:17px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(10,15,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 17px Sora,sans-serif}
+.mark i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--cy),var(--gr));color:#0a0f1a;font-style:normal;font-size:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{color:var(--mute);text-decoration:none;padding:8px 2px;font-weight:500}
+.links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(60% 70% at 24% 40%,rgba(97,218,251,.14),transparent 70%),radial-gradient(40% 50% at 90% 100%,rgba(140,200,75,.10),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.28;mask-image:radial-gradient(70% 80% at 40% 40%,#000,transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:14px;background:var(--bg2)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr)}
+.hero h1{font-size:clamp(40px,6.4vw,72px);margin:18px 0 12px;letter-spacing:-.02em}
+.role{font:600 clamp(18px,2.2vw,22px)/1.35 Sora,sans-serif;color:var(--cy);margin-bottom:16px}
+.role span{color:var(--gr)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cy)}
+.btn.main{background:var(--cy);color:#06202a;border-color:var(--cy)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.meta{margin-top:18px;color:var(--mute);font-size:14px}
+
+/* orbit */
+.orbit{grid-column:1;grid-row:1/span 2;position:relative;width:100%;max-width:500px;aspect-ratio:1;margin-inline:auto;container-type:inline-size}
+.ring{position:absolute;border-radius:50%;border:1px dashed rgba(97,218,251,.28);animation:spin 70s linear infinite}
+.ring.r1{inset:22%}
+.ring.r2{inset:4%;border-color:rgba(140,200,75,.22);animation-duration:110s;animation-direction:reverse}
+.chip{position:absolute;left:50%;top:50%;width:12cqw;height:12cqw;margin:-6cqw;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1*var(--a)))}
+.r1 .chip{--r:28cqw}.r2 .chip{--r:46cqw}
+.chip div{width:100%;height:100%;display:grid;place-items:center;border-radius:28%;background:linear-gradient(160deg,#1a2740,#0f1828);border:1px solid #2a3a58;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);animation:spin 70s linear infinite reverse}
+.r2 .chip div{animation-duration:110s;animation-direction:normal}
+.chip img{width:58%;height:58%}
+.core{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(97,218,251,.30),rgba(97,218,251,.06) 60%,transparent 72%)}
+.me{position:absolute;left:50%;bottom:0;height:78%;width:auto;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(97,218,251,.25));-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.ring{z-index:1}.r2{z-index:3}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.ring,.chip div}.btn{transition:none}html{scroll-behavior:auto}}
+
+/* impact */
+.impact{background:var(--bg2);border-block:1px solid var(--line);padding:32px max(5vw,16px)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.stat strong{display:block;font:700 clamp(30px,3.6vw,42px)/1 Sora,sans-serif;background:linear-gradient(90deg,var(--cy),var(--gr));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;color:var(--mute);font-size:14px;line-height:1.4}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about p+p{margin-top:14px}
+.focus{display:grid;gap:12px}
+.focus div{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.focus b{display:block;font-family:Sora,sans-serif;margin-bottom:4px}
+.focus span{color:var(--mute);font-size:15px}
+
+/* skills */
+.skills{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:32px}
+.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.card h3{margin-bottom:16px}
+.logos{display:flex;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:10px;background:#0c1322;border:1px solid var(--line);font-size:14px;font-weight:500}
+.logo img{width:24px;height:24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags span{padding:4px 10px;border-radius:99px;border:1px dashed var(--line);color:var(--mute);font-size:13px}
+
+/* experience */
+.tl{position:relative;margin-top:36px;padding-left:32px;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cy),var(--gr),var(--line))}
+.job{position:relative;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.job::before{content:"";position:absolute;left:-29px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cy)}
+.job:nth-child(n+3)::before{border-color:var(--gr)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.co{color:var(--cy);font-weight:600}
+.when{color:var(--mute);font-size:14px;white-space:nowrap}
+.job ul{margin:14px 0 0;padding-left:20px;color:#c9d4e3}
+.job li{margin:6px 0}
+.job li::marker{color:var(--gr)}
+.stackline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stackline img{width:26px;height:26px;padding:4px;border-radius:8px;background:#0c1322;border:1px solid var(--line)}
+
+/* education + contact */
+.edu{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin-top:28px}
+.contact{background:radial-gradient(60% 120% at 50% 0%,rgba(97,218,251,.16),transparent 70%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+.contact .lede{margin:0 auto}
+.contact .cta{justify-content:center}
+.email{margin-top:18px;color:var(--mute);font-size:15px}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.about{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.orbit{max-width:380px;grid-row:auto}.hero .cta{grid-row:3}}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.tl{padding-left:24px}.job::before{left:-21px}.job{padding:18px}}
+.intro,.hero .cta{grid-column:2}
+@media (max-width:760px){.intro,.hero .cta,.orbit{grid-column:1}.intro{grid-row:1}.orbit{grid-row:2}.hero .cta{grid-row:3}}
+.certs{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.cert{display:flex;flex-direction:column;gap:6px}
+.cert .badge{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;margin-bottom:8px;background:linear-gradient(135deg,rgba(97,218,251,.18),rgba(140,200,75,.14));border:1px solid var(--line)}
+.cert .badge img{width:30px;height:30px}
+.cert .iss{color:var(--cy);font-weight:600;font-size:15px}
+.cert .id{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.cert .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px;font-size:15px}
+.cert .tags{margin:4px 0 14px}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><i>SK</i>Santosh Koganole</a>
+    <div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="intro">
+      <span class="pill"><b></b>Bengaluru, India · Open to new roles</span>
+      <h1>Santosh Koganole</h1>
+      <p class="role">Senior Software Engineer · React, React Native <span>&amp; Node.js</span></p>
+      <p class="lede">10 years building fast, accessible web and mobile apps for retail and e-commerce. I design reusable React component systems, ship React Native apps to iOS and Android, and keep Node.js microservices healthy in production.</p>
+    </div>
+    <div class="orbit" role="img" aria-label="Santosh with technology logos orbiting: React, Node.js, TypeScript, JavaScript, Redux, MongoDB, Tailwind CSS, Vite, Git, AWS, Firebase, Android and iOS">
+      <div class="ring r2" id="r2"></div>
+      <div class="ring r1" id="r1"></div>
+      <div class="core"></div>
+      <img class="me" src="santosh.webp" alt="Portrait of Santosh Koganole in a blue blazer">
+    </div>
+    <div class="cta">
+      <a class="btn main" href="mailto:santosh.koganole@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg>Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/santosh-koganole/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zm7 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+      <a class="btn" href="https://github.com/santosh-koganole" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section class="impact" aria-label="Impact">
+  <div class="wrap stats" id="stats"></div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Frontend depth, full-stack reach</h2>
+      <p class="lede">I'm a frontend-focused engineer who is just as comfortable picking up a Node.js microservice ticket or chasing a production issue through Grafana logs.</p>
+      <p class="lede">Most recently at Aptos I built React Native inventory apps for retailers across the US and Europe, led sprint planning and technical grooming, and doubled my team's output in six months with AI-assisted development. Before that, at Trelleborg, I re-architected a React frontend, moved it from Create React App to Vite, and built reusable component libraries that cut development time in half.</p>
+    </div>
+    <div class="focus" id="focus"></div>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills and tools</h2>
+    <p class="lede">The stack I use every day, from component to database to deploy.</p>
+    <div class="grid" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Ten years across product companies and consulting, from jQuery and Cordova to React Native and microservices.</p>
+    <div class="tl" id="jobs"></div>
+    <div class="edu">
+      <div><h3>Bachelor of Engineering (B.E.)</h3><p class="lede">KLE Society's College of Engineering and Technology, Chikodi, Belagavi, Karnataka</p></div>
+      <span class="when">Graduated 2013</span>
+    </div>
+  </div>
+</section>
+
+<section class="band certs" id="certifications">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <p class="lede">Recent deep-dive courses from NamasteDev.com, each with a verifiable credential.</p>
+    <div class="grid" id="certgrid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something fast</h2>
+    <p class="lede">I'm looking for senior React, React Native or full-stack JavaScript roles. The quickest way to reach me is email or LinkedIn.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:santosh.koganole@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/santosh-koganole/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn" href="https://github.com/santosh-koganole" target="_blank" rel="noopener">See my GitHub</a>
+    </div>
+    <p class="email">santosh.koganole@gmail.com</p>
+  </div>
+</section>
+
+<footer>© <span id="yr">2026</span> Santosh Koganole · Built with HTML, CSS and a little JavaScript</footer>
+
+<script>
+{
+  const I = n => `icons/${n}.svg`;
+  const outer = ['react','nodejs','typescript','javascript','redux','mongodb','tailwindcss','vitejs','git','amazonwebservices','firebase','android','apple'];
+  document.getElementById('r2').innerHTML = outer.map((n,i)=>`<span class="chip" style="--a:${(360/outer.length)*i}deg"><div><img src="${I(n)}" alt=""></div></span>`).join('');
+
+  const stats = [
+    ['10 yrs','in software engineering'],
+    ['20K+','orders processed without crashes after a performance fix'],
+    ['2X','team productivity in 6 months with AI-assisted development'],
+    ['25%','faster page loads from a new React architecture'],
+    ['50%','less development time with a reusable component library']
+  ];
+  document.getElementById('stats').innerHTML = stats.map(([n,t])=>`<div class="stat"><strong>${n}</strong><span>${t}</span></div>`).join('');
+
+  const focus = [
+    ['Scalable React apps','Reusable component libraries, Redux state, Vite builds and performance tuning.'],
+    ['Mobile with React Native','Android and iOS builds for retail clients in the US and Europe.'],
+    ['Node.js and APIs','REST APIs, microservices, JWT, WebSockets, MongoDB, PostgreSQL and MySQL.'],
+    ['Accessible by default','WCAG AA compliant interfaces that work for every user.']
+  ];
+  document.getElementById('focus').innerHTML = focus.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const skills = [
+    ['Frontend', [['react','React.js'],['react','React Native'],['typescript','TypeScript'],['javascript','JavaScript'],['tailwindcss','Tailwind CSS'],['html5','HTML5'],['css3','CSS3']], ['PrimeReact','Accessibility (WCAG AA)']],
+    ['Backend', [['nodejs','Node.js'],['socketio','WebSockets']], ['Node.js microservices','REST API development','API integration','JWT']],
+    ['Data and state', [['mongodb','MongoDB'],['postgresql','PostgreSQL'],['mysql','MySQL'],['redux','Redux']], ['Chart.js','Recharts']],
+    ['Build, test and ship', [['vitejs','Vite'],['vitest','Vitest'],['git','Git'],['bitbucket','Bitbucket'],['jira','Jira'],['firebase','Firebase']], ['Harness','Bugzilla']],
+    ['Cloud and production', [['amazonwebservices','AWS S3'],['grafana','Grafana']], ['Opsgenie','Production support','Debugging']],
+    ['Ways of working', [], ['Agile','Sprint planning','Tech grooming','PR reviews','Cross-functional collaboration','AI-assisted development']]
+  ];
+  document.getElementById('skillgrid').innerHTML = skills.map(([h,logos,tags])=>`<div class="card"><h3>${h}</h3>${logos.length?`<div class="logos">${logos.map(([i,l])=>`<span class="logo"><img src="${I(i)}" alt="">${l}</span>`).join('')}</div>`:''}<div class="tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+
+  const jobs = [
+    ['Senior Software Engineer, Development','Aptos','May 2025 – Jul 2026',[
+      'Built React Native apps and produced Android and iOS builds for retail clients across the US and Europe.',
+      'Worked on Inventory Management applications in Aptos’ unified commerce suite.',
+      'Delivered frontend features and fixes, and handled backend tickets in Node.js microservices.',
+      'Resolved a critical performance problem so the app processed 20K+ orders without crashing.',
+      'Increased team productivity 2X in six months through AI-assisted development.',
+      'Led sprint planning and technical grooming with business analysts and developers.',
+      'Supported production during PI sprints using Grafana logs, AWS S3, Opsgenie, Harness and Bitbucket.'
+    ],['react','nodejs','android','apple','amazonwebservices','grafana','bitbucket','jira']],
+    ['Senior Software Engineer, Development','Trelleborg India','Jan 2022 – May 2025',[
+      'Designed a React frontend architecture that cut page load time by 25%.',
+      'Migrated applications from Create React App to Vite for faster builds.',
+      'Built reusable component libraries that halved development time and reduced bug leakage.',
+      'Improved client-side script performance by 25% through debugging and optimization.',
+      'Kept interfaces compliant with WCAG AA accessibility guidelines.'
+    ],['react','vitejs','typescript','javascript','redux','css3']],
+    ['Senior Consultant','Capgemini Technology Services India','May 2018 – Jan 2022',[
+      'Developed and maintained 50+ reusable Angular components.',
+      'Delivered multiple retail and e-commerce projects independently.',
+      'Turned Angular applications into desktop apps with Electron.',
+      'Applied object-oriented JavaScript for scalable UI development.'
+    ],['angularjs','electron','javascript','html5']],
+    ['Software Developer','Gap Bridge Technologies and Services','May 2016 – May 2018',[
+      'Built web and mobile apps with jQuery, JavaScript, HTML5, CSS3, MySQL and REST services.',
+      'Created APIs with Node-RED and SoapUI to integrate with SAP CRM.',
+      'Converted web apps into cross-platform mobile apps with Cordova.'
+    ],['jquery','javascript','mysql','html5','css3']]
+  ];
+  document.getElementById('jobs').innerHTML = jobs.map(([r,c,w,pts,st])=>`<article class="job"><div class="jh"><div><h3>${r}</h3><span class="co">${c}</span></div><span class="when">${w}</span></div><ul>${pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="stackline">${st.map(i=>`<img src="${I(i)}" alt="${i}" title="${i}">`).join('')}</div></article>`).join('');
+
+  const certs = [
+    ['Namaste Frontend System Design','Issued Oct 2026','57b68f6e12014ca7feb86a27eda','https://namastedev.com/santosh.koganole/certificates/namaste-frontend-system-design','socketio',['WebSockets','High-level design']],
+    ['Namaste React','Issued Sep 2026','57b68f6e12014ca7feb86a271d5','https://namastedev.com/santosh.koganole/certificates/namaste-react','react',['React.js','Redux']],
+    ['Namaste JavaScript','Issued Sep 2026','57b68f6e12014ca7feb86a2784b','https://namastedev.com/santosh.koganole/certificates/namaste-javascript','javascript',['JavaScript']]
+  ];
+  document.getElementById('certgrid').innerHTML = certs.map(([t,d,id,u,ic,tg])=>`<article class="card cert"><span class="badge"><img src="${I(ic)}" alt=""></span><h3>${t}</h3><span class="iss">NamasteDev.com · ${d}</span><span class="id">Credential ID ${id}</span><div class="tags">${tg.map(x=>`<span>${x}</span>`).join('')}</div><a class="btn" href="${u}" target="_blank" rel="noopener">Show credential ↗</a></article>`).join('');
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
